@@ -6,7 +6,7 @@
 <meta name="description" content="{{ d | strip_html | escape }}">
 <meta property="og:title" content="{% if page.collection == 'prompts' %}Prompt · {{ page.title }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
 <meta property="og:description" content="{{ d | strip_html | escape }}">
-{% assign og = page.capa | default: '/assets/avatar.png' %}
+{% assign og = page.capa %}{% if page.og_recente %}{% assign rec = site.prompts | sort: 'date' | last %}{% assign og = rec.capa %}{% endif %}{% assign og = og | default: '/assets/avatar.png' %}
 <meta property="og:image" content="{{ og | absolute_url }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:type" content="website">

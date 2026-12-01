@@ -1,0 +1,9 @@
+{% comment %}
+  Grade de capas: cada item abre a página do conteúdo do post (prompt hoje; outros tipos depois).
+  Uso: {% include grade.html itens=lista max=4 %}. Entra qualquer documento com "capa:" no front matter.
+{% endcomment %}
+{% assign max = include.max | default: 99 %}
+<nav class="pgrid">
+{% for p in include.itens limit: max %}<a class="pcapa" href="{{ p.url | relative_url }}">{% if p.capa %}<img src="{{ p.capa | relative_url }}" alt="Capa do post {{ p.video | default: p.title }}" width="180" height="320"{% unless forloop.first %} loading="lazy"{% endunless %}>{% endif %}{% if forloop.first %}<span class="novo">Mais recente</span>{% endif %}<strong>{{ p.title }}</strong><span class="sub">{{ p.date | date: "%d/%m/%Y" }}</span></a>
+{% endfor %}
+</nav>
