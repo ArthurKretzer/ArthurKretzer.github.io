@@ -1,7 +1,8 @@
 ---
 title: Segundo cérebro
 video: Tenho um segundo cérebro
-date: 2026-11-23
+date: 2026-12-01
+capa: /assets/capas/segundo-cerebro.jpg
 description: Um vault do Obsidian onde o seu agente de IA guarda as notas de trabalho ligadas umas às outras, com a fonte de cada fato, e consulta antes de responder. Funciona com agentes que acessam os arquivos do seu computador, como Claude Code (o que eu uso), Codex e OpenCode.
 steps:
   - "Instale o [Obsidian](https://obsidian.md) e crie um vault. É só uma pasta no seu computador."
