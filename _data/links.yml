@@ -1,14 +1,19 @@
 # Links da página inicial (bio do Instagram), na ordem em que aparecem.
+# icone: youtube, instagram, tiktok, linkedin ou prompts (desenhos em _includes/icone.html).
 # Para esconder um link sem apagar, comente as linhas com #.
 - label: YouTube
   sub: "@arthurkretzer-ia"
   url: https://www.youtube.com/@arthurkretzer-ia
+  icone: youtube
 - label: Instagram
   sub: "@arthurkretzer.ia"
   url: https://www.instagram.com/arthurkretzer.ia/
+  icone: instagram
 - label: TikTok
   sub: "@arthurkretzer.ia"
   url: https://www.tiktok.com/@arthurkretzer.ia
+  icone: tiktok
 - label: LinkedIn
   sub: Arthur Kretzer
   url: https://www.linkedin.com/in/arthurraulinokretzer/
+  icone: linkedin

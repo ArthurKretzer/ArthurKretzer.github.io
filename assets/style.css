@@ -34,3 +34,6 @@ footer{margin-top:32px;font-size:14px;color:var(--muted);text-align:center}
 .pcapa .novo{position:absolute;top:16px;left:16px;font-size:12px;font-weight:600;background:var(--lav);color:inherit;border-radius:99px;padding:3px 9px}
 h2.grade-tit{margin:4px 0 10px}
 .pgrid+.links{margin-top:22px}
+.card.com-ico{position:relative;padding-left:58px;padding-right:58px}
+.card .ico{position:absolute;left:18px;top:50%;margin-top:-13px;color:var(--coral)}
+.card.ciano .ico{color:var(--ciano)}
