@@ -19,7 +19,7 @@ h1 .s,h2 .s{display:block;color:var(--sub)}
 pre{white-space:pre-wrap;word-break:break-word;background:var(--box);border:1px solid var(--line);border-radius:8px;padding:16px;font:14px/1.55 var(--mono);font-weight:400;margin:0}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
 .bar button{display:block;width:100%;max-width:600px;margin:0 auto;border:0;border-radius:8px;padding:17px;font:600 18px/1.2 var(--sans);background:var(--fg);color:var(--bg);cursor:pointer}
-.bar button.ok{background:var(--ciano);color:#1A1A1A}
+.bar button.ok{background:#B8DDD2;color:#1A1A1A}
 h1+.pgrid{margin-top:26px}
 .hero{margin:0 0 40px}
 .hero img{display:block;width:104px;height:104px;border-radius:50%;margin:30px 0 20px;object-fit:cover}
@@ -28,8 +28,7 @@ h1+.pgrid{margin-top:26px}
 section{margin:0 0 42px}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .pcapa{position:relative;display:block;text-decoration:none}
-.pcapa img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:6px;margin-bottom:12px;box-shadow:0 1px 2px #1a1a1a33,0 12px 28px #1a1a1a2b;transition:transform .15s}
-.pcapa:hover img{transform:translateY(-3px)}
+.pcapa img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:6px;margin-bottom:12px;box-shadow:0 1px 2px #1a1a1a33,0 12px 28px #1a1a1a2b}
 .pcapa strong{display:block;font:500 21px/1.2 var(--serif);letter-spacing:-.01em}
 .pcapa .sub{display:block;font-size:14px;color:var(--muted);margin-top:3px}
 .pcapa .novo{position:absolute;top:10px;left:10px;font-size:13px;font-weight:600;line-height:1.3;background:#B8DDD2;color:#1A1A1A;border-radius:99px;padding:4px 11px}
@@ -42,12 +41,11 @@ section{margin:0 0 42px}
 .links strong{display:block;font:500 22px/1.2 var(--serif)}
 .links .sub{display:block;font-size:15px;line-height:1.35;color:var(--muted)}
 .links .ico{flex:none;color:var(--coral);--box:var(--bg)}
-.ir{color:var(--muted);transition:transform .15s}.links a:hover .ir{transform:translateX(4px)}
+.ir{color:var(--muted)}
 .sobre p{margin:0;max-width:56ch}
 .sobre h2{margin-bottom:10px}
 footer{margin-top:36px;font-size:15px;color:var(--muted)}footer a{display:inline-block;padding:8px 0}
 @media (min-width:720px){main{padding-top:48px}.pgrid{grid-template-columns:repeat(auto-fill,186px);gap:20px}.hero{display:grid;grid-template-columns:1fr 150px;column-gap:32px;align-items:center}.hero .marca{grid-column:1/3;margin-bottom:28px}.hero img{grid-column:2;grid-row:2;width:150px;height:150px;margin:0}.hero h1{grid-column:1;grid-row:2}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .quiz{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:18px 16px 14px;margin:0 0 20px;scroll-margin-top:12px}
 .quiz h2{font-size:20px;line-height:1.25;margin:0 0 6px}.quiz h3{font-size:17px;line-height:1.3;margin:0 0 12px}
 .quiz h2:focus,.quiz h3:focus{outline:0}
@@ -56,7 +54,7 @@ footer{margin-top:36px;font-size:15px;color:var(--muted)}footer a{display:inline
 .quiz-barra i{display:block;height:100%;background:var(--ciano)}
 .quiz-opcoes{display:grid;gap:8px}.quiz-opcoes.duas{grid-template-columns:repeat(2,minmax(0,1fr))}
 .quiz-op{min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--fg);font:500 16px/1.25 var(--sans);text-align:left;cursor:pointer}
-.quiz-op:hover{border-color:var(--ciano)}.quiz-op:active{background:var(--lav)}
+
 .quiz-op:focus-visible,.quiz-link:focus-visible{outline:2px solid var(--ciano);outline-offset:2px}
 .quiz-pe{display:flex;gap:18px;justify-content:space-between;margin-top:8px}
 .quiz-link{border:0;background:none;padding:12px 0;min-height:44px;color:var(--muted);font:14px/1.3 var(--sans);text-decoration:underline;cursor:pointer}
@@ -64,3 +62,41 @@ footer{margin-top:36px;font-size:15px;color:var(--muted)}footer a{display:inline
 .com-quiz #prompt{max-height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);user-select:none}
 .com-quiz .bar,.com-quiz .steps{display:none}
 #prompt mark{background:var(--lav);color:inherit}
+
+/* Retorno ao toque: tudo o que clica muda de cor, brilha e afunda um pouco. */
+a,button{-webkit-tap-highlight-color:transparent}
+.todos,.bar button{position:relative;overflow:hidden;transition:background-color .2s,color .2s,box-shadow .25s,transform .16s}
+.todos .ico,.todos>span,.ir,.links .ico,.links strong,.pcapa strong{transition:transform .22s,color .2s}
+.links a{border-radius:4px;background:linear-gradient(90deg,var(--lav),transparent) no-repeat 0 0/0 100%;transition:background-size .3s,transform .16s}
+.pcapa{transition:transform .22s}.pcapa img{transition:box-shadow .25s}
+.quiz-op{transition:background-color .15s,border-color .15s,transform .16s}
+footer a,.topo .marca,.quiz-link{transition:color .15s}
+/* faixa de luz que atravessa os botões e as capas */
+.todos::after,.bar button::after,.pcapa::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffff73 50%,transparent 58%) no-repeat 150% 0/250% 100%}
+.pcapa::after{bottom:auto;aspect-ratio:9/16;border-radius:6px}
+@media (hover:hover){
+.todos:hover,.bar button:not(.ok):hover{background:var(--ciano);color:#1A1A1A;box-shadow:0 0 0 4px #3fbfa333,0 10px 26px #3fbfa359;transform:translateY(-2px)}
+.todos:hover .ico{color:#1A1A1A;--box:var(--ciano);transform:scale(1.08)}.todos:hover>span{transform:translateX(5px)}
+.links a:hover{background-size:100% 100%}.links a:hover strong{transform:translateX(3px)}.links a:hover .ico{transform:scale(1.14)}.links a:hover .ir{transform:translateX(5px);color:var(--fg)}
+.pcapa:hover{transform:translateY(-5px)}.pcapa:hover img{box-shadow:0 2px 4px #1a1a1a33,0 20px 38px #1a1a1a40}.pcapa:hover strong{color:var(--sub)}
+.quiz-op:hover{border-color:var(--ciano);background:var(--lav)}
+footer a:hover,.quiz-link:hover{color:var(--sub)}
+}
+.todos:active,.bar button:not(.ok):active{background:var(--ciano);color:#1A1A1A;box-shadow:0 0 0 6px #3fbfa34d;transform:scale(.97)}.todos:active .ico{color:#1A1A1A;--box:var(--ciano)}
+.links a:active{background-size:100% 100%;transform:scale(.985)}
+.pcapa:active{transform:scale(.97)}
+.quiz-op:active{background:var(--lav);border-color:var(--ciano);transform:scale(.98)}
+
+/* Movimento só para quem não pediu animação reduzida no aparelho. */
+@media (prefers-reduced-motion:no-preference){
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
+@keyframes luz{from{background-position:150% 0}to{background-position:-50% 0}}
+@keyframes pulo{40%{transform:scale(1.03)}}
+.hero>*,.home section:nth-of-type(1) h2,.pcapa,.todos,.topo~h1,.topo~.lead,.topo~.steps{animation:sobe .55s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1{animation-delay:.07s}.home section:nth-of-type(1) h2{animation-delay:.14s}.pcapa{animation-delay:.2s}.pcapa:nth-child(2){animation-delay:.27s}.pcapa:nth-child(n+3){animation-delay:.34s}.todos{animation-delay:.34s}
+.topo~.lead{animation-delay:.07s}.topo~.steps{animation-delay:.14s}
+.bar button.ok{animation:pulo .35s}
+@supports (animation-timeline:view()){.links a,.sobre{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
+@media (hover:hover){.todos:hover::after,.bar button:hover::after,.pcapa:hover::after{animation:luz .8s ease-out}}
+}
+@media (prefers-reduced-motion:reduce){*,::after{transition:none!important;animation:none!important}.todos,.bar button,.pcapa,.links a,.quiz-op,.links strong,.ir,.ico{transform:none!important}}

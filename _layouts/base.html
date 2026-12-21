@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="{{ site.lang }}">
 <head>{% include head.html %}</head>
-<body class="{{ layout.body_class }}{{ page.body_class }}">
+<body ontouchstart="" class="{{ layout.body_class }}{{ page.body_class }}">
 <main>
 {% if page.url != '/' %}<nav class="topo" aria-label="Início"><a class="marca" href="{{ '/' | relative_url }}" aria-label="Arthur Kretzer, página inicial"><span class="c1">[</span>arthur·kretzer<span class="c2">]</span></a></nav>{% endif %}
 {{ content }}

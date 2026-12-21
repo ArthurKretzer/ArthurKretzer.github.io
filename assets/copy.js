@@ -3,7 +3,7 @@
   if (!b || !pre) return;
   var label = b.textContent;
   function done(ok) {
-    b.textContent = ok ? 'Copiado ✓ agora cole no seu assistente' : 'Texto selecionado: toque em Copiar';
+    b.textContent = ok ? 'Copiado ✓ Agora cole na sua IA' : 'Texto selecionado: toque em Copiar';
     b.className = ok ? 'ok' : '';
     setTimeout(function () { b.textContent = label; b.className = ''; }, 3500);
   }
