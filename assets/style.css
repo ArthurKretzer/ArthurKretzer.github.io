@@ -1,4 +1,4 @@
-:root{--bg:#F5F5F2;--fg:#1A1A1A;--muted:#5C5C5C;--line:#1A1A1A26;--box:#FDFDFB;--coral:#D9433B;--sub:#D9433B;--ciano:#3FBFA3;--lav:#B8DDD2;--aq:.55;--serif:Newsreader,Georgia,serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+:root{--bg:#F5F5F2;--fg:#1A1A1A;--muted:#5C5C5C;--line:#1A1A1A26;--box:#FDFDFB;--coral:#D9433B;--sub:#B92E28;--ciano:#3FBFA3;--lav:#B8DDD2;--aq:.46;--serif:Newsreader,Georgia,serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#1A1A1A;--fg:#F5F5F2;--muted:#BDBDB9;--line:#F5F5F229;--box:#242424;--sub:#E8B5B0;--lav:#1F3A33;--aq:.62}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -6,8 +6,8 @@ body{margin:0;min-height:100vh;color:var(--fg);font:17px/1.55 var(--sans);positi
 /* Aquarela: duas manchas pintadas (assets/aquarela-*.webp), atrás de tudo. */
 .aquarela{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .aquarela i{position:absolute;width:var(--t);height:var(--t);opacity:var(--aq);background:center/contain no-repeat;--t:clamp(430px,62vw,780px)}
-.aquarela i:first-child{top:calc(var(--t)*-.36);right:calc(var(--t)*-.4);background-image:url(aquarela-coral.webp)}
-body:not(.home) .aquarela i:first-child{top:calc(var(--t)*-.62)} /* páginas internas: longe do título coral */
+.aquarela i:first-child{top:calc(var(--t)*-.46);right:calc(var(--t)*-.44);background-image:url(aquarela-coral.webp)}
+body:not(.home) .aquarela i:first-child{top:calc(var(--t)*-.66)} /* páginas internas: longe do título coral */
 .aquarela i:last-child{bottom:calc(var(--t)*-.36);left:calc(var(--t)*-.4);background-image:url(aquarela-ciano.webp)}
 main{max-width:640px;margin:0 auto;padding:28px 20px 44px}
 body.has-bar main{padding-bottom:120px}
@@ -100,8 +100,8 @@ footer a:hover,.quiz-link:hover{color:var(--sub)}
 @keyframes luz{from{background-position:150% 0}to{background-position:-50% 0}}
 @keyframes tinta{from{opacity:0;transform:scale(.55) rotate(-14deg)}}
 @keyframes escorre{to{transform:scale(1.16) rotate(11deg) translate(var(--dx),var(--dy))}}
-.aquarela i{animation:tinta 2.6s cubic-bezier(.16,.8,.3,1) backwards,escorre 24s ease-in-out 2.6s infinite alternate;--dx:-5%;--dy:5%}
-.aquarela i:last-child{animation-delay:.35s,2.95s;animation-duration:2.6s,30s;--dx:5%;--dy:-5%}
+.aquarela i{animation:tinta 2.6s cubic-bezier(.16,.8,.3,1) backwards,escorre 24s ease-in-out 2.6s infinite alternate;--dx:3%;--dy:-4%}
+.aquarela i:last-child{animation-delay:.35s,2.95s;animation-duration:2.6s,30s;--dx:4%;--dy:-4%}
 @keyframes pulo{40%{transform:scale(1.03)}}
 .hero>*,.home section:nth-of-type(1) h2,.pcapa,.todos,.topo~h1,.topo~.lead,.topo~.steps{animation:sobe .55s cubic-bezier(.2,.7,.2,1) backwards}
 .hero h1{animation-delay:.07s}.home section:nth-of-type(1) h2{animation-delay:.14s}.pcapa{animation-delay:.2s}.pcapa:nth-child(2){animation-delay:.27s}.pcapa:nth-child(n+3){animation-delay:.34s}.todos{animation-delay:.34s}
