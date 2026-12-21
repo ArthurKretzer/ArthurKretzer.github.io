@@ -1,11 +1,10 @@
 ---
 layout: base
 title: Prompts
+titulo_busca: Prompts de IA prontos para copiar
 description: Toque na capa do vídeo que você viu para abrir o prompt, pronto para copiar.
-og_recente: true
+descricao_busca: Os prompts de IA que eu mostro nos vídeos, prontos para copiar. Servem para organizar notas, resumir e-mail e agenda e outras tarefas do trabalho.
 ---
 {% assign prompts = site.prompts | sort: 'date' | reverse %}
-<div class="tag">Prompts dos vídeos</div>
-<h1>Qual vídeo você viu?</h1>
-<p class="lead">{{ page.description }}</p>
+<h1>Qual vídeo você viu? <span class="s">Toque na capa e copie o prompt</span></h1>
 {% include grade.html itens=prompts %}

@@ -3,17 +3,26 @@ layout: base
 body_class: home
 ---
 <header class="hero">
-  <img src="{{ '/assets/avatar.png' | relative_url }}" alt="" width="88" height="88">
-  <h1>{{ site.title }}</h1>
-  <p>{{ site.tagline }}</p>
+  <p class="marca" aria-hidden="true"><span class="c1">[</span>arthur·kretzer<span class="c2">]</span></p>
+  <img src="{{ '/assets/arthur-kretzer.jpg' | relative_url }}" alt="Foto de Arthur Kretzer" width="104" height="104" fetchpriority="high">
+  <h1>{{ site.title }}<br><span class="s">{{ site.tagline }}</span></h1>
 </header>
 {% assign prompts = site.prompts %}
 {% assign posts = site.documents | where_exp: "d", "d.capa" | sort: 'date' | reverse %}
 {% if posts.size > 0 %}
-<h2 class="tag grade-tit">Viu um post? Toque na capa dele</h2>
+<section>
+<h2>Viu um post? <span class="s">Toque na capa dele</span></h2>
 {% include grade.html itens=posts max=4 %}
+<a class="todos" href="{{ '/prompts/' | relative_url }}">{% include icone.html nome="prompts" %}<strong>Ver todos os prompts</strong><span aria-hidden="true">→</span></a>
+</section>
 {% endif %}
-<nav class="links">
-{% for l in site.data.links %}<a class="card{% if l.icone %} com-ico{% endif %}" href="{{ l.url }}" rel="me noopener">{% if l.icone %}{% include icone.html nome=l.icone %}{% endif %}<strong>{{ l.label }}</strong>{% if l.sub %}<span class="sub">{{ l.sub }}</span>{% endif %}</a>
-{% endfor %}<a class="card com-ico ciano" href="{{ '/prompts/' | relative_url }}">{% include icone.html nome="prompts" %}<strong>Todos os prompts</strong><span class="sub">{{ prompts.size }} {% if prompts.size == 1 %}prompt{% else %}prompts{% endif %} dos vídeos</span></a>
-</nav>
+<section>
+<h2>Onde eu publico</h2>
+<nav class="links" aria-label="Perfis nas redes">
+{% for l in site.data.links %}<a href="{{ l.url }}" rel="me noopener">{% include icone.html nome=l.icone %}<span><strong>{{ l.label }}</strong><span class="sub">{{ l.sub }}</span></span><span class="ir" aria-hidden="true">→</span></a>
+{% endfor %}</nav>
+</section>
+<section class="sobre">
+<h2>Quem sou eu</h2>
+<p>{{ site.sobre }}</p>
+</section>

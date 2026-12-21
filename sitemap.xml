@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign prompts = site.prompts | sort: 'date' | reverse %}{% assign ultimo = prompts | first %}<url><loc>{{ '/' | absolute_url }}</loc><lastmod>{{ ultimo.date | date: '%Y-%m-%d' }}</lastmod></url>
+<url><loc>{{ '/prompts/' | absolute_url }}</loc><lastmod>{{ ultimo.date | date: '%Y-%m-%d' }}</lastmod></url>
+{% for p in prompts %}<url><loc>{{ p.url | absolute_url }}</loc><lastmod>{{ p.date | date: '%Y-%m-%d' }}</lastmod></url>
+{% endfor %}</urlset>

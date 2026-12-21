@@ -1,5 +1,7 @@
 ---
 title: Segundo cérebro
+titulo_busca: "Prompt: segundo cérebro no Obsidian com IA"
+descricao_busca: "Prompt pronto para a IA montar um segundo cérebro no Obsidian: notas de trabalho ligadas, com a fonte de cada fato. Funciona com Claude Code e Codex."
 video: Tenho um segundo cérebro
 date: 2026-12-01
 capa: /assets/capas/segundo-cerebro.jpg

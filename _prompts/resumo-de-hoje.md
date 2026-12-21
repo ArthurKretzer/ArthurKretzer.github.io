@@ -1,5 +1,7 @@
 ---
 title: Resumo de hoje
+titulo_busca: "Prompt: resumo de e-mail e agenda todo dia"
+descricao_busca: "Prompt pronto para receber o resumo do dia antes da primeira reunião, com e-mail e agenda. Funciona no Claude, ChatGPT, Gemini ou Copilot."
 video: Segunda, 9h
 date: 2026-11-23
 capa: /assets/capas/resumo-de-hoje.jpg

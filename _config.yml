@@ -1,5 +1,9 @@
 title: Arthur Kretzer
-tagline: AI Data Engineer mostrando IA aplicada de verdade, no trabalho e na vida.
+tagline: Testo IA no trabalho e mostro o que funcionou
+# Busca e compartilhamento: título até uns 60 caracteres, descrição até uns 155.
+titulo_busca: "Arthur Kretzer | IA no trabalho: prompts e vídeos"
+descricao_busca: "Sou engenheiro de IA e testo IA em tarefas de trabalho. Aqui estão os prompts dos meus vídeos, prontos para copiar, e os meus perfis nas redes."
+sobre: "Sou engenheiro de IA, com mestrado em Ciência da Computação e 8 anos de trabalho com dados, software e IA. Nos vídeos eu mostro o que testei, o que funcionou e o que eu descartei. Aqui você encontra os prompts prontos para copiar."
 url: https://arthurkretzer.github.io
 lang: pt-BR
 collections:
@@ -12,6 +16,12 @@ defaults:
       type: prompts
     values:
       layout: prompt
+# Medição (PostHog). Chave vazia = nada é medido. A chave do projeto é pública por natureza.
+medicao:
+  posthog_key: ""
+  posthog_host: https://eu.i.posthog.com
+# Quiz antes do prompt. Perguntas em _data/quiz.yml. "quiz: false" no prompt desliga só naquele.
+quiz: false
 exclude:
   - README.md
   - MODELO.md

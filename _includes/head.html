@@ -1,15 +1,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% capture t %}{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}{% endcapture %}
-{% assign d = page.description | default: site.tagline %}
+{% if page.url == '/' %}{% assign t = site.titulo_busca %}{% else %}{% assign nome = page.titulo_busca | default: page.title %}{% capture t %}{{ nome }} | {{ site.title }}{% endcapture %}{% endif %}
+{% assign d = page.descricao_busca | default: page.description | default: site.descricao_busca %}
 <title>{{ t | strip }}</title>
 <meta name="description" content="{{ d | strip_html | escape }}">
-<meta property="og:title" content="{% if page.collection == 'prompts' %}Prompt · {{ page.title }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta name="robots" content="{% if page.url == '/privacidade/' %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}">
+<meta name="author" content="{{ site.title }}">
+<meta name="theme-color" content="#F5F5F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="{% if page.url == '/' %}profile{% elsif page.collection == 'prompts' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ t | strip | escape }}">
 <meta property="og:description" content="{{ d | strip_html | escape }}">
-{% assign og = page.capa %}{% if page.og_recente %}{% assign rec = site.prompts | sort: 'date' | last %}{% assign og = rec.capa %}{% endif %}{% assign og = og | default: '/assets/avatar.png' %}
-<meta property="og:image" content="{{ og | absolute_url }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+{% if page.collection == 'prompts' and page.capa %}<meta property="og:image" content="{{ page.capa | absolute_url }}">
+<meta property="og:image:alt" content="Capa do vídeo {{ page.video | default: page.title | escape }}">
+<meta name="twitter:card" content="summary">{% else %}<meta property="og:image" content="{{ '/assets/compartilhar.jpg' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arthur Kretzer. Testo IA no trabalho e mostro o que funcionou.">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/avatar.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+{% include dados-estruturados.html %}
+{% include medicao.html %}

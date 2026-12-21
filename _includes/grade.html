@@ -4,6 +4,6 @@
 {% endcomment %}
 {% assign max = include.max | default: 99 %}
 <nav class="pgrid">
-{% for p in include.itens limit: max %}<a class="pcapa" href="{{ p.url | relative_url }}">{% if p.capa %}<img src="{{ p.capa | relative_url }}" alt="Capa do post {{ p.video | default: p.title }}" width="180" height="320"{% unless forloop.first %} loading="lazy"{% endunless %}>{% endif %}{% if forloop.first %}<span class="novo">Mais recente</span>{% endif %}<strong>{{ p.title }}</strong><span class="sub">{{ p.date | date: "%d/%m/%Y" }}</span></a>
+{% for p in include.itens limit: max %}<a class="pcapa" href="{{ p.url | relative_url }}">{% if p.capa %}<img src="{{ p.capa | relative_url }}" alt="Capa do vídeo {{ p.video | default: p.title | escape }}" width="180" height="320"{% unless forloop.first %} loading="lazy"{% endunless %}>{% endif %}{% if forloop.first %}<span class="novo">Mais recente</span>{% endif %}<strong>{{ p.title }}</strong><span class="sub">{{ p.date | date: "%d/%m/%Y" }}</span></a>
 {% endfor %}
 </nav>

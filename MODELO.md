@@ -1,5 +1,7 @@
 ---
 title: Nome do prompt
+titulo_busca: "Prompt: o que ele faz"   # título no Google, até 43 caracteres
+descricao_busca: "O que a pessoa consegue com o prompt e onde funciona."   # até 155 caracteres
 video: Título curto do vídeo
 date: 2026-01-01   # dia do post (define o "mais recente" em /prompts/)
 capa: /assets/capas/nome-do-prompt.jpg   # 360 px de largura, a capa do vídeo

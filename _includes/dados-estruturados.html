@@ -1,0 +1,12 @@
+{% comment %} Dados que o buscador lê (schema.org). A lista de perfis sai de _data/links.yml. {% endcomment %}{% if page.url == '/' %}<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"{{ '/' | absolute_url }}#site","url":"{{ '/' | absolute_url }}","name":{{ site.title | jsonify }},"inLanguage":"pt-BR","publisher":{"@id":"{{ '/' | absolute_url }}#arthur"}},
+{"@type":"ProfilePage","@id":"{{ '/' | absolute_url }}#pagina","url":"{{ '/' | absolute_url }}","name":{{ site.titulo_busca | jsonify }},"description":{{ site.descricao_busca | jsonify }},"inLanguage":"pt-BR","isPartOf":{"@id":"{{ '/' | absolute_url }}#site"},"mainEntity":{"@id":"{{ '/' | absolute_url }}#arthur"}},
+{"@type":"Person","@id":"{{ '/' | absolute_url }}#arthur","name":{{ site.title | jsonify }},"alternateName":"arthurkretzer.ia","url":"{{ '/' | absolute_url }}","image":"{{ '/assets/arthur-kretzer.jpg' | absolute_url }}","jobTitle":"Engenheiro de IA","description":{{ site.sobre | jsonify }},"knowsAbout":["Inteligência artificial","Engenharia de dados","Automação de tarefas com IA"],"sameAs":[{% for l in site.data.links %}{{ l.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+]}
+</script>{% elsif page.collection == 'prompts' %}<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":{{ page.titulo_busca | default: page.title | jsonify }},"description":{{ page.descricao_busca | default: page.description | jsonify }},"image":"{{ page.capa | absolute_url }}","datePublished":"{{ page.date | date: '%Y-%m-%d' }}","inLanguage":"pt-BR","mainEntityOfPage":"{{ page.url | absolute_url }}","author":{"@type":"Person","@id":"{{ '/' | absolute_url }}#arthur","name":{{ site.title | jsonify }},"url":"{{ '/' | absolute_url }}"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"{{ '/' | absolute_url }}"},{"@type":"ListItem","position":2,"name":"Prompts","item":"{{ '/prompts/' | absolute_url }}"},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }}}]}
+]}
+</script>{% endif %}

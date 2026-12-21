@@ -3,8 +3,10 @@
 <head>{% include head.html %}</head>
 <body class="{{ layout.body_class }}{{ page.body_class }}">
 <main>
+{% if page.url != '/' %}<nav class="topo" aria-label="Início"><a class="marca" href="{{ '/' | relative_url }}" aria-label="Arthur Kretzer, página inicial"><span class="c1">[</span>arthur·kretzer<span class="c2">]</span></a></nav>{% endif %}
 {{ content }}
-<footer><a href="{{ '/' | relative_url }}">{{ site.title }}</a> · <a href="{{ '/prompts/' | relative_url }}">Todos os prompts</a></footer>
+<footer>{% if page.url != '/' %}<a href="{{ '/' | relative_url }}">Início</a>{% endif %}{% if page.collection == 'prompts' %} · {% endif %}{% if page.url != '/prompts/' and page.url != '/privacidade/' %}<a href="{{ '/prompts/' | relative_url }}">Todos os prompts</a>{% endif %}{% if site.medicao.posthog_key != "" and site.medicao.posthog_key %} · <a href="{{ '/privacidade/' | relative_url }}">Privacidade</a>{% endif %}</footer>
 </main>
+<script src="{{ '/assets/medir.js' | relative_url }}"></script>
 </body>
 </html>
