@@ -69,5 +69,7 @@
     caixa.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
-  document.body.classList.add('com-quiz'); caixa.hidden = false; desenha(false); medir('quiz_visto');
+  document.body.classList.add('com-quiz'); caixa.hidden = false; desenha(false);
+  // medir.js carrega depois deste arquivo: espera a página ficar pronta para contar quem viu o quiz.
+  document.addEventListener('DOMContentLoaded', function () { medir('quiz_visto'); });
 })();
