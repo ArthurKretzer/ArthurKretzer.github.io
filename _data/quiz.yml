@@ -1,0 +1,52 @@
+# Quiz antes do prompt. Dá para mudar os textos aqui sem mexer em código.
+# "id" é o nome que aparece na medição: não mude depois de publicar, senão a série quebra.
+# "frase" é o que entra no prompt da pessoa. "so_se" mostra a pergunta só para alguns perfis.
+titulo: "Deixe este prompt com a sua cara"
+texto: "Suas respostas entram no prompt, e a IA já começa sabendo quem você é. São toques, sem cadastro. As respostas são anônimas e também me mostram para quem estou fazendo conteúdo."
+pular: "Prefiro o prompt genérico"
+perguntas:
+  - id: perfil
+    pergunta: "Como é o seu trabalho hoje?"
+    opcoes:
+      - { id: empresa, texto: "Tenho empresa, com equipe", frase: "Tenho uma empresa com equipe." }
+      - { id: autonomo, texto: "Trabalho por conta própria", frase: "Trabalho por conta própria." }
+      - { id: gestor, texto: "Lidero um time numa empresa", frase: "Lidero um time numa empresa." }
+      - { id: funcionario, texto: "Trabalho numa empresa", frase: "Trabalho numa empresa." }
+      - { id: estudo, texto: "Estudo ou pesquiso", frase: "Estudo ou faço pesquisa." }
+  - id: equipe
+    so_se: [empresa, gestor]
+    pergunta: "Quantas pessoas no time?"
+    opcoes:
+      - { id: "2-10", texto: "Até 10", frase: "Meu time tem até 10 pessoas." }
+      - { id: "11-50", texto: "De 11 a 50", frase: "Meu time tem de 11 a 50 pessoas." }
+      - { id: "51+", texto: "Mais de 50", frase: "Meu time tem mais de 50 pessoas." }
+  - id: area
+    pergunta: "Em que área?"
+    opcoes:
+      - { id: comercio, texto: "Comércio", frase: "Minha área é comércio." }
+      - { id: servicos, texto: "Serviços", frase: "Minha área é serviços." }
+      - { id: saude, texto: "Saúde", frase: "Minha área é saúde." }
+      - { id: educacao, texto: "Educação", frase: "Minha área é educação." }
+      - { id: industria, texto: "Indústria", frase: "Minha área é indústria." }
+      - { id: tecnologia, texto: "Tecnologia e dados", frase: "Minha área é tecnologia e dados." }
+      - { id: juridico-contabil, texto: "Jurídico ou contábil", frase: "Minha área é jurídica ou contábil." }
+      - { id: outra, texto: "Outra", frase: "" }
+  - id: dor
+    pergunta: "O que mais toma o seu tempo?"
+    opcoes:
+      - { id: email, texto: "E-mail e mensagens", frase: "O que mais toma meu tempo é responder e-mail e mensagens." }
+      - { id: planilha, texto: "Planilha e relatório", frase: "O que mais toma meu tempo é montar planilha e relatório." }
+      - { id: atendimento, texto: "Atender cliente", frase: "O que mais toma meu tempo é atender cliente." }
+      - { id: reuniao, texto: "Reunião", frase: "O que mais toma meu tempo é reunião." }
+      - { id: busca, texto: "Procurar informação", frase: "O que mais toma meu tempo é procurar informação." }
+      - { id: texto, texto: "Escrever", frase: "O que mais toma meu tempo é escrever textos e conteúdo." }
+# O que aparece depois do prompt pronto, por perfil. "todos" vale para quem não tem texto próprio.
+depois:
+  empresa:
+    texto: "Travou na hora de pôr isso para rodar na empresa? Me conta no direct o que aconteceu."
+    botao: "Contar no direct"
+    url: "https://ig.me/m/arthurkretzer.ia"
+  todos:
+    texto: "Toda semana eu mostro o que a IA resolve no trabalho, e o que não resolve."
+    botao: "Acompanhar no Instagram"
+    url: "https://www.instagram.com/arthurkretzer.ia/"

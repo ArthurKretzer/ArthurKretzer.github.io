@@ -6,6 +6,7 @@ video: Segunda, 9h
 date: 2026-11-23
 capa: /assets/capas/resumo-de-hoje.jpg
 description: Um assistente de IA que lê seu e-mail e sua agenda e te entrega o resumo do dia antes da primeira reunião. Funciona no Claude, ChatGPT, Gemini ou Copilot.
+uso_das_respostas: "Use isso no passo 3: ponha primeiro no resumo o que ajuda com o que mais toma meu tempo e ajuste o que conta como urgente para a minha área."
 steps:
   - "Conecte o e-mail e a agenda no seu assistente (o nome muda: conectores, apps, extensões)."
   - "Toque em **Copiar prompt** e cole numa conversa nova."

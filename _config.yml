@@ -18,10 +18,10 @@ defaults:
       layout: prompt
 # Medição (PostHog). Chave vazia = nada é medido. A chave do projeto é pública por natureza.
 medicao:
-  posthog_key: ""
+  posthog_key: "phc_xfToRnaJY8bgJde5kxgajB4Uv7Nt7NJba4kKKyHRFQCL"
   posthog_host: https://eu.i.posthog.com
 # Quiz antes do prompt. Perguntas em _data/quiz.yml. "quiz: false" no prompt desliga só naquele.
-quiz: false
+quiz: true
 exclude:
   - README.md
   - MODELO.md

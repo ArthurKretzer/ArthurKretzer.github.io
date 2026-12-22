@@ -1,3 +1,3 @@
 {% comment %}Quiz antes do prompt. Textos em _data/quiz.yml; comportamento em assets/quiz.js. Sem JavaScript, fica escondido e o prompt aparece normal.{% endcomment %}
-<section id="quiz" class="quiz" data-prompt="{{ page.slug }}" hidden aria-live="polite"></section>
+<section id="quiz" class="quiz" data-prompt="{{ page.slug }}" data-uso="{{ page.uso_das_respostas | escape }}" hidden aria-live="polite"></section>
 <script type="application/json" id="quiz-dados">{{ site.data.quiz | jsonify | replace: '</', '<\/' }}</script>
